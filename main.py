@@ -19,6 +19,7 @@ report = [f"# Nightwatchman Report\n\nTotal issues: {len(issues)}\n"]
 
 # --- Explainer wala hissa ---
 api_key = os.environ.get("GEMINI_API_KEY")
+api_key = api_key.strip()
 if not api_key:
     for line in open(".env"):
         if line.startswith("GEMINI_API_KEY="):
@@ -45,6 +46,9 @@ Teen hisso me jawab do:
         json={"contents": [{"parts": [{"text": prompt}]}]}
     )
     result = jawab.json()
+    if "candidates" not in result:
+    print("AI ERROR:", result)
+    break
     answer = result["candidates"][0]["content"]["parts"][0]["text"]
 print(answer)
 report.append(f"\n## Issue\n{text}\n\n{answer}\n")
