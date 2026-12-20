@@ -1,0 +1,45 @@
+import json
+import urllib.request
+import requests
+
+# --- Fetcher wala hissa ---
+PROJECT_KEY = "nidhi789-a11y_nightwatchman-ai"
+URL = (
+    "https://sonarcloud.io/api/issues/search"
+    f"?componentKeys={PROJECT_KEY}&resolved=false"
+)
+
+with urllib.request.urlopen(URL) as response:
+    data = json.load(response)
+
+issues = data["issues"]
+print(f"Total issues: {len(issues)}")
+
+# --- Explainer wala hissa ---
+for line in open(".env"):
+    if line.startswith("GEMINI_API_KEY="):
+        api_key = line.strip().split("=", 1)[1]
+
+# Pehle sirf 2 issue samjhayenge, quota bachane ke liye
+for issue in issues[:2]:
+    text = f'{issue["component"]} line {issue.get("line")}: {issue["message"]} ({issue["severity"]}, {issue["type"]})'
+    print("\n--- ISSUE ---")
+    print(text)
+
+    prompt = f"""Tum ek dost jaise coding teacher ho.
+Is SonarCloud issue ko aasan Hinglish me samjhao:
+{text}
+
+Teen hisso me jawab do:
+1. Galti kya hai
+2. Kyun buri hai
+3. Theek kaise hogi, code ke saath"""
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+    jawab = requests.post(
+        url,
+        headers={"x-goog-api-key": api_key},
+        json={"contents": [{"parts": [{"text": prompt}]}]}
+    )
+    result = jawab.json()
+    print(result["candidates"][0]["content"]["parts"][0]["text"])
