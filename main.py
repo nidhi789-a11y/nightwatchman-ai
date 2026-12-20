@@ -14,6 +14,7 @@ with urllib.request.urlopen(URL) as response:
 
 issues = data["issues"]
 print(f"Total issues: {len(issues)}")
+report = [f"# Nightwatchman Report\n\nTotal issues: {len(issues)}\n"]
 
 # --- Explainer wala hissa ---
 for line in open(".env"):
@@ -42,4 +43,10 @@ Teen hisso me jawab do:
         json={"contents": [{"parts": [{"text": prompt}]}]}
     )
     result = jawab.json()
-    print(result["candidates"][0]["content"]["parts"][0]["text"])
+    answer = result["candidates"][0]["content"]["parts"][0]["text"]
+print(answer)
+report.append(f"\n## Issue\n{text}\n\n{answer}\n")
+
+with open("report.md", "w", encoding="utf-8") as f:
+    f.write("\n".join(report))
+print("\nReport saved in report.md")
