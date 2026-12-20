@@ -1,46 +1,69 @@
 # Nightwatchman Report
 
-Total issues: 2
+Total issues: 4
 
 
 ## Issue
-nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 10: Fix this condition that always evaluates to false. (MAJOR, BUG)
+nidhi789-a11y_nightwatchman-ai:.github/workflows/nightwatchman.yml line 18: Omitting "--only-binary :all:" can lead to the execution of setup scripts. Make sure it is safe here. (MAJOR, VULNERABILITY)
 
-Are yaar, tension mat le! Code me aisi choti-moti galtiyan hoti rehti hain. Chal, ise ekdum simple Hinglish me samajhte hain ki SonarCloud kya bol raha hai.
+Arre dost! Pareshan mat ho, security issues dekh kar thoda darr lagta hai shuru me, par ye bilkul aasan hai. Chal, isko ekdum simple Hinglish me samajhte hain.
 
 ---
 
-### 1. Galti kya hai?
-Line 10 pe tune ek aisi *condition* (if-else jaisa kuch) laga di hai jo **zindagi me kabhi true ho hi nahi sakti**. Wo hamesha **false** hi rehti hai. Matlab, tu ek aisi diwar todne ki koshish kar raha hai jo wahan hai hi nahi!
+### 1. Galti kya hai? (What's wrong?)
+Tere GitHub Actions wale workflow (`nightwatchman.yml`) me line 18 par tu Python ka koi package install kar raha hoga (shayad `pip install`). Wahan tune `--only-binary :all:` lagana bhool gaya hai. 
 
-### 2. Kyun buri hai?
-Bhai, agar koi condition hamesha false hi honi hai, toh uska matlab:
-* Uske andar ka code **kabhi execute (run) hi nahi hoga** (wo dead code ban gaya hai).
-* Tu apna time waste kar raha hai aisi cheez likh ke.
-* Code ko padhte waqt dusra developer (ya tera future self) confuse ho jayega ki yeh line yahan kyun likhi hai.
+Jab hum `pip install` karte hain aur ye flag nahi lagate, toh pip kabhi-kabhi source code download karke uske andar ke `setup.py` scripts ko run kar deta hai.
 
-### 3. Theek kaise hogi, code ke saath?
+### 2. Ye buri kyun hai? (Why is it bad?)
+Ye ek **Vulnerability** hai (Major level ki!). Soch agar tu koi aisa package install kar raha hai jo kisi hacker ne compromise kar liya ho, ya fir koi malicious package ho. Agar tu `--only-binary` use nahi karega, toh wo package apne andar ka code teri machine (ya GitHub runner) par chala dega. Isse tera poora CI/CD pipeline hack ho sakta hai aur secrets leak ho sakte hain.
 
-Maan le tera code kuch aisa dikh raha hai:
+### 3. Theek kaise hogi? (How to fix it?)
+Isse theek karna bohot aasan hai. Tujhe bas apne `pip install` command me `--only-binary :all:` jodna hai, taaki pip sirf pre-compiled binary files download kare, koi custom script run na kare.
 
-**Ganda Code (Jisme galti hai):**
-```python
-x = 5
-
-# Yeh condition hamesha false hai kyunki 5 kabhi 10 ke barabar nahi ho sakta
-if x == 10 and x > 2:  
-    print("Yeh kabhi print nahi hoga!")
+**Tera Code (Pehle kaisa tha - Example):**
+```yaml
+- name: Install dependencies
+  run: pip install some-package
 ```
 
-**Sahi Code (Theek karne ke baad):**
-Tujhe ya toh wo condition hatani padegi, ya fir check karna padega ki tu exactly kya achieve karna chahta hai. Jaise agar tujhe `x = 5` ke liye hi code chalana hai, toh:
-
-```python
-x = 5
-
-# Sahi condition jo true ho sake
-if x == 5:  
-    print("Yeh bilkul chalega!")
+**Sahi Kiya Hua Code (Ab kaisa hoga):**
+```yaml
+- name: Install dependencies
+  run: pip install --only-binary :all: some-package
 ```
 
-**Simple shabdon me bole toh:** Apni `if` ya `while` condition ko ek baar dhyan se dekh, shayad tune koi galat value ya variable compare kar diya hai. Use fix kar de, SonarCloud khush ho jayega! Aur bata, koi aur error ho toh nikaal lenge!
+Bas bhai! Apni `nightwatchman.yml` file me line 18 par ja, jahan bhi `pip install` ho raha hai wahan `--only-binary :all:` add karde. Issue gayab! 🚀 Koi aur dikkat ho toh bata, mil ke solve kar lenge!
+
+
+## Issue
+nidhi789-a11y_nightwatchman-ai:.github/workflows/nightwatchman.yml line 18: Using dependencies without locking resolved versions is security-sensitive. (MAJOR, VULNERABILITY)
+
+Are yaar, tension mat le! SonarCloud thoda strict hota hai, par isko fix karna bilkul halwa hai. Chal, ekdum dost ki tarah tujhe samjhata hoon ki yeh kya chakkar hai aur ise kaise theek karna hai.
+
+---
+
+### 1. Galti kya hai (What is the issue?)
+Dekh, tu apne GitHub Actions (`nightwatchman.yml`) wali file me koi tool ya package install kar raha hai, bina uska exact version (lock version) bataye. Matlab tu bol raha hai ki "bhai, jo bhi latest version hai wo utha le". 
+
+### 2. Kyun buri hai (Why is it bad?)
+Agar tu version lock nahi karega, toh kal ko agar us package ke banane wale ne usme koi badlav kar diya ya uska server hack ho gaya, toh tera GitHub Action bhi bina kisi warning ke wahi malicious (khatarnak) code run kar dega. Isko **Supply Chain Attack** bolte hain. Security ke taur par yeh ek MAJOR vulnerability hai, isiliye SonarCloud chillara hai.
+
+### 3. Theek kaise hogi, code ke saath (How to fix it with code)
+
+Iska ilaj yeh hai ki tu package ke naam ke baad `@` lagakar uska **exact version number** ya **commit hash** mention kar de. 
+
+**Pehle tera code shayad kuch aisa hoga (Jisme version locked nahi hai):**
+```yaml
+- name: Run Nightwatchman
+  uses: some-action/nightwatchman-action@main   # <-- Yaha 'main' ya 'latest' likha hoga
+```
+
+**Isko aise theek karde (Version lock karke):**
+```yaml
+- name: Run Nightwatchman
+  uses: some-action/nightwatchman-action@v1.2.3   # <-- 'main' ki jagah exact version likh de
+```
+*(Note: `v1.2.3` ki jagah jo bhi latest stable version ho wo daal dena).*
+
+Bas itna sa kaam hai! Ab SonarCloud bhi khush aur tera code bhi secure. Koi aur error aaye toh bata, milke fix kar lenge! 🚀
