@@ -7,7 +7,7 @@ def add_item(item, items=[]):
 def check_value(value):
     if value == None:
         return "empty"
-    elif value == None:
+    elif value == "":
         return "also empty"
     return "ok"
 
