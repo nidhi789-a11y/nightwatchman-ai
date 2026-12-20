@@ -1,3 +1,4 @@
+import os
 import json
 import urllib.request
 import requests
@@ -17,10 +18,11 @@ print(f"Total issues: {len(issues)}")
 report = [f"# Nightwatchman Report\n\nTotal issues: {len(issues)}\n"]
 
 # --- Explainer wala hissa ---
-for line in open(".env"):
-    if line.startswith("GEMINI_API_KEY="):
-        api_key = line.strip().split("=", 1)[1]
-
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+    for line in open(".env"):
+        if line.startswith("GEMINI_API_KEY="):
+            api_key = line.strip().split("=", 1)[1]
 # Pehle sirf 2 issue samjhayenge, quota bachane ke liye
 for issue in issues[:2]:
     text = f'{issue["component"]} line {issue.get("line")}: {issue["message"]} ({issue["severity"]}, {issue["type"]})'
