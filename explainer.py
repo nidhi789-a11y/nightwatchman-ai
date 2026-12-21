@@ -26,4 +26,4 @@ jawab = requests.post(
 )
 
 data = jawab.json()
-print(data["candidates"][0]["content"]["parts"][0]["text"])
+print (data["candidates"][0]["content"]["parts"][0]["text"])
