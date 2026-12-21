@@ -19,3 +19,12 @@ def divide(a, b):
 
 password = "admin123"
 print(check_value(None))
+def risky(user_input):
+    unused = 5
+    result = eval(user_input)
+    if result > 0:
+        return "positive"
+    elif result > 0:
+        return "positive"
+    return "other"
+    print("never runs")
