@@ -1,0 +1,368 @@
+[2026-12-21T18:08:38] Agent started. Resuming after 0 completed cycles.
+[2026-12-21T18:08:38] Cycle 1 started: checking SonarQube issues
+[2026-12-21T18:08:56] Cycle 1 failed: ib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 1931: character maps to <undefined>
+[2026-12-21T18:08:56] Sleeping 1800 seconds
+[2026-12-21T18:16:01] Agent started. Resuming after 0 completed cycles.
+[2026-12-21T18:16:01] Cycle 1 started: checking SonarQube issues
+[2026-12-21T18:16:25] Cycle 1 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+Arre dost
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: Fix this condition that always evaluates to false. (MAJOR, BUG)
+Arre dost, tension
+
+Report saved in report.md
+[2026-12-21T18:16:25] Sleeping 1800 seconds
+[2026-12-21T18:46:25] Cycle 2 started: checking SonarQube issues
+[2026-12-21T18:46:31] Cycle 2 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T18:46:31] Sleeping 1800 seconds
+[2026-12-21T19:16:31] Cycle 3 started: checking SonarQube issues
+[2026-12-21T19:16:36] Cycle 3 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T19:16:36] Sleeping 1800 seconds
+[2026-12-21T19:46:36] Cycle 4 started: checking SonarQube issues
+[2026-12-21T19:46:49] Cycle 4 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai, par tera bhai tujhe ekdum simple Hinglish me samjha dega ki chakkar kya hai. 
+
+Yeh le tera breakdown:
+
+### 1. Galti kya hai (What is the issue?)
+Bhai, code me `if-else` ya `elif` chal raha hoga. SonarCloud ye bol raha hai ki **line 25 par jo condition tune likhi hai, exactly waisi hi same condition tune line 27 par bhi likh di hai**. 
+Matlab tu ek hi cheez ko do baar check kar raha hai, ya do alag-alag branches ka code bilkul same hai.
+
+### 2. Kyun buri hai (Why is it bad?)
+Dekh, isse do nuksan hain:
+* **Redundancy (Faltu ka code):** Jab ek hi kaam do baar ho raha hai, toh computer ka dimag (aur tera code)heavy ho jata hai.
+* **Confusion:** Kal ko agar koi bug aayega ya tujhe logic change karna pada, toh tu confuse ho jayega ki "Maine toh line 25 theek kar di thi, line 27 pe toh dhyan hi nahi gaya!" Bug aane ke chances badh jaate hain.
+
+### 3. Theek kaise hogi (How to fix it with code)
+
+Maal le tera code kuch aisa dikh raha tha (duplicate wala):
+
+**Galat Code:**
+```python
+# sample_bad_code.py
+
+if role == "admin":
+    print("Welcome Admin")
+elif role == "user":
+    print("Welcome User")
+elif role == "user":  # <-- Yeh rahi galti (Line 27) - Duplicate condition!
+    print("Welcome User")
+```
+
+**Sahi Code:**
+Tujhe bas wo faltu wali duplicate line hata deni hai. Agar dono jagah same kaam ho raha hai, toh use combine kar de ya extra branch uda de:
+
+```python
+# sample_bad_code.py (Fixed)
+
+if role == "admin":
+    print("Welcome Admin")
+elif role == "user":
+    print("Welcome User")
+# Dekh! Faltu ki duplicate line uda di, ab code clean hai.
+```
+
+Bas bhai! Isko hata, SonarCloud khush, aur tera code bhi ekdum mast ho jayega. Koi aur error aaye toh mujhe batana! 😎
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: Fix this condition that always evaluates to false. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai par ye bug solve karna bohot aasaan hai. Chal, tujhe ekdum simple Hinglish me samjhata hoon ki scene kya hai.
+
+---
+
+### 1. Galti kya hai (What's wrong?)
+Bhai, line 27 par tune ek aisi `if` condition laga di hai jo **zindagi me kabhi true ho hi nahi sakti** (always evaluates to false). Matlab, code ka wo hissa kabhi chalega hi nahi, wo ek dead code ban gaya hai. 
+
+Misaal ke taur par, agar tune likha hai:
+`if 5 < 2:` -> Ab ye baat toh hamesha galat hi hogi na! SonarCloud bas wahi tujhe yaad dila raha hai.
+
+### 2. Kyun buri hai (Why is it bad?)
+Dekh, isse do nuksan hain:
+* **Faltu Code:** Codebase me kachra badh raha hai jo kisi kaam ka nahi hai.
+* **Logic ki Galti:** Shayad tu kuch aur check karna chahta tha, lekin galti se kuch aur likh diya. Agar tera logic hi galat hai, toh aage chalkar app me bugs aa sakte hain.
+
+### 3. Theek kaise hogi (How to fix it?)
+Isko theek karne ke do hi tareeqe hain:
+* Agar wo condition sach me kisi kaam ki nahi hai, toh us `if` block ko hi uda de (delete kar de).
+* Agar tu kuch check karna chahta tha, toh condition ka logic theek kar.
+
+**Code Example:**
+
+*Galat code (Aisa kuch hoga tera):*
+```python
+is_admin = False
+
+# Yeh condition hamesha false rahegi kyunki is_admin already False hai
+if is_admin and not is_admin: 
+    print("Yeh kabhi print nahi hoga!")
+```
+
+*Sahi code (Theek karne ke baad):*
+Agar tujhe check karna hai ki user admin nahi hai, toh seedha likh:
+```python
+is_admin = False
+
+# Ab yeh condition theek hai aur chalegi bhi!
+if not is_admin: 
+    print("User admin nahi hai.")
+```
+
+Bata, samajh me aaya? Agar abhi bhi koi confusion hai toh line 27 ka actual code dikha, milke theek kar lenge!
+
+Report saved in report.md
+[2026-12-21T19:46:49] Sleeping 1800 seconds
+[2026-12-21T20:16:49] Cycle 5 started: checking SonarQube issues
+[2026-12-21T20:16:56] Cycle 5 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T20:16:56] Sleeping 1800 seconds
+[2026-12-21T20:46:56] Cycle 6 started: checking SonarQube issues
+[2026-12-21T20:47:02] Cycle 6 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T20:47:02] Sleeping 1800 seconds
+[2026-12-21T21:20:55] Cycle 7 started: checking SonarQube issues
+[2026-12-21T21:21:02] Cycle 7 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T21:21:02] Sleeping 1800 seconds
+[2026-12-21T21:54:16] Cycle 8 started: checking SonarQube issues
+[2026-12-21T21:54:22] Cycle 8 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T21:54:22] Sleeping 1800 seconds
+[2026-12-21T22:24:22] Cycle 9 started: checking SonarQube issues
+[2026-12-21T22:24:37] Cycle 9 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai par ye issue ekdum simple hai. Chal isko aasan Hinglish me samjhte hain!
+
+---
+
+### 1. Galti kya hai (What's the issue?)
+Bhai, code me jo `if-else` (ya `elif`) conditions tune likhi hain, usme **line 25 aur line 27 ka logic exact same hai**. Matlab tune do alag-alag branches me ek hi jaisi cheez likh di hai. Computer confuse ho gaya hai ki jab dono ka kaam ek hi hai, toh do baar kyun likha?
+
+---
+
+### 2. Kyun buri hai (Why is it bad?)
+* **Code ki taakat kam hoti hai:** Isko "Duplicate Code" bolte hain, jo ki ek Bug hai. 
+* **Future me confusion:** Kal ko agar tujhe wo logic change karna pada, toh tu shayad ek jagah badal dega aur dusri jagah bhool jayega. Phir bugs aayenge jo pakad me nahi aayenge.
+* **Professional nahi lagta:** Clean code ka rule hai—*Don't Repeat Yourself (DRY)*.
+
+---
+
+### 3. Theek kaise hogi (How to fix it?)
+Iska simple ilaaj ye hai ki jo duplicate branch hai usko hata de, ya phir conditions ko theek kar taaki dono alag-alag kaam karein. 
+
+**Galat Code (Jaisa abhi hai):**
+```python
+# sample_bad_code.py
+
+if score > 80:
+    print("A Grade")
+elif score > 50:
+    print("Pass")
+elif score > 50:  # <--- Yeh
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: Fix this condition that always evaluates to false. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T22:24:37] Sleeping 1800 seconds
+[2026-12-21T22:54:37] Cycle 10 started: checking SonarQube issues
+[2026-12-21T22:54:41] Cycle 10 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T22:54:41] Sleeping 1800 seconds
+[2026-12-21T23:24:41] Cycle 11 started: checking SonarQube issues
+[2026-12-21T23:25:09] Cycle 11 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai par yeh issue ekdum simple hai. Chal isko aasan Hinglish me samjhte hain:
+
+---
+
+### 1. Galti kya hai (What is the issue?)
+Bhai, tera jo `sample_bad_code.py` file hai na, uski line 25 aur line 27 pe **ekdam same code (duplicate branch)** likha hua hai. Matlab tune `if-else` ya `switch` jaisa kuch lagaya hai, aur uske alag-alag cases me code bilkul copy-paste kar diya hai. 
+
+### 2. Kyun buri hai (Why is it bad?)
+Dekh, isse do nuksaan hain:
+* **Code Redundancy:** Jab ek hi cheez do baar likhi hai, toh code lamba ho jata hai bina kisi wajah ke.
+* **Maintenance Nightmare:** Kal ko agar tujhe us logic me koi change karna pada, toh tujhe do jagah (line 25 aur 27) badalna padega. Agar galti se ek jagah bhool gaya, toh bugs aa jayenge. SonarCloud isi liye chilla raha hai!
+
+### 3. Theek kaise hogi, code ke saath (How to fix it)
+Iska hal yeh hai ki ya toh tu duplicate condition ko hata de, ya phir agar dono conditions me same kaam karna hai toh `or` (logical OR) operator ka use karke dono ko combine kar de.
+
+**Galat Code (Jaisa abhi hai):**
+```python
+if user_role == "admin":
+    do_something()
+elif user_role == "superuser":  # <-- Line 25
+    do_something()
+elif user_role == "moderator":  # <-- Line 27 (Duplicate!)
+    do_something()
+```
+
+**Sahi Code (Aise theek hoga):**
+`or` use karke code ko chhota aur clean bana le:
+```python
+if user_role == "admin":
+    do_something()
+elif user_role == "superuser" or user_role == "moderator":  # <-- Dono ko combine kar diya
+    do_something()
+```
+
+Bata, samajh me aaya na? Agar koi aur error ho toh bhej, milke solve karte hain! 🚀
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: Fix this condition that always evaluates to false. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai par ye bug solve karna bohot aasan hai. Chal, tujhe ekdum simple Hinglish me samjhata hoon ki scene kya hai.
+
+---
+
+### 1. Galti kya hai (What is the issue?)
+Bhai, line 27 par tune jo condition likhi hai, wo **hamesha `false` (galat)** hi hoti hai. Matlab, code ka wo hissa kabhi run hi nahi hoga kyunki wo condition zindagi me kabhi true ho hi nahi sakti. Jaise tu bol raha ho: *"Agar 2 + 2 = 5 hai, toh ye kaam karo."* Ab 2 + 2 toh kabhi 5 hoga nahi, toh computer us code ko kabhi padhega hi nahi!
+
+### 2. Kyun buri hai (Why is it bad?)
+* **Dead Code:** Ye code bas wahan pada rehta hai, kisi kaam ka nahi. 
+* **Confusion:** Kal ko koi aur developer (ya tu khud) ye code padhega, toh sochega ki "Arre, yahan kuch important ho raha hai," jabki asliyat me wahan kuch nahi ho raha.
+* **SonarCloud Naraz:** SonarCloud ko faltu ka code bilkul pasand nahi hai, isliye wo isko 'MAJOR BUG' bol raha hai.
+
+### 3. Theek kaise hogi (How to fix it)
+Tujhe bas wo condition check karni hai ki tu actually kya check karna chahta tha. 
+
+**Maal-masala (Code Example):**
+
+Maan le tera code kuch aisa tha:
+```python
+# Galt code (Line 27)
+if total_count > 10 and total_count < 5:  # Bhai, koi aisi sankhya ho sakti hai jo 10 se badi bhi ho AUR 5 se chhoti bhi? Nahi na! Isliye ye hamesha False hai.
+    print("Ye kabhi nahi chalega")
+```
+
+Isko theek karne ke liye, ya toh condition ko sahi kar jo tu actually check karna chahta hai, ya fir agar us code ki zaroorat nahi hai toh use uda (delete) de:
+
+```python
+# Sahi code (Option A: Agar condition theek karni hai)
+if 5 < total_count <= 10:  # Ab ye logical hai, chal jayega!
+    print("Ab ye chalega")
+
+# Sahi code (Option B: Agar wo 'if' block hi bekar hai, toh use hata hi de)
+# Bas line 27 aur uske andar ka fALTU code delete karde dost!
+```
+
+Bas bhai! Ya toh condition theek karde jo logic tu chahta hai, ya wo bekaar code hata de. Ho gaya tera SonarCloud khush! 🚀 Koi aur error aaye toh bata, apun baitha hai!
+
+Report saved in report.md
+[2026-12-21T23:25:09] Sleeping 1800 seconds
+[2026-12-21T23:55:09] Cycle 12 started: checking SonarQube issues
+[2026-12-21T23:55:30] Cycle 12 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+AI ERROR: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Report saved in report.md
+[2026-12-21T23:55:30] Sleeping 1800 seconds
+[2026-12-22T00:25:30] Cycle 13 started: checking SonarQube issues
+[2026-12-22T00:25:44] Cycle 13 done. Total issues: 3
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: This branch duplicates the one on line 25. (MAJOR, BUG)
+Arre dost, tension mat le! Code me aisi choti-moti galtiyan hoti rehti hain. Chal, ise ekdum aasan Hinglish me samajhte hain ki SonarCloud kya bol raha hai.
+
+---
+
+### 1. Galti kya hai? (What's the issue?)
+Bhai, line number 25 aur line number 27 par tune jo **`if-else` condition (branch)** likhi hai, woh bilkul same hai. Matlab, tu ek hi cheez ko do baar check kar raha hai. 
+
+Soch, agar ek dukaan pe jaake tu do baar same item maange, toh dukaandar confuse nahi ho jayega? Wahi haal tere code ka hai.
+
+---
+
+### 2. Yeh kyun buri hai? (Why is it bad?)
+* **Code ki gandi dikhavat:** Ek hi code ko do baar likhne ka koi matlab nahi banta. Yeh code ko lamba aur boring bana deta hai.
+* **Confusion:** Kal ko agar koi aur (ya tu khud) is code ko padhega, toh sochega ki "Arre, yahan kuch alag ho raha hoga," jabki waisa kuch nahi hai. 
+* **Bugs ka darr:** Kal ko agar tujhe condition badalni padi, toh tu ek jagah badalna bhool gaya aur bug aa jayega.
+
+---
+
+### 3. Theek kaise hogi? (How to fix it?)
+Simple hai dost, jo duplicate code hai use **hata (delete) de**. 
+
+**Maann le tera code kuch aisa tha:**
+
+```python
+# --- GHALAT CODE (Jisme duplicate hai) ---
+if user_age >= 18:
+    print("Aap adult ho.")
+elif user_age >= 18:  # <- Yeh line 27 hai (Duplicate!)
+    print("Aap adult ho.")
+else:
+    print("Aap minor ho.")
+```
+
+**Isse aise theek karde (Duplicate hata ke):**
+
+```python
+# --- SAHI CODE ---
+if user_age >= 18:
+    print("Aap adult ho.")
+else:
+    print("Aap minor ho.")
+```
+
+Bas! Ek hi `if` condition rakhi, faltu ki duplicate line uda di. SonarCloud bhi khush aur tera code bhi clean! Aur koi dikkat ho toh bata, bhai baitha hai! 😎
+
+--- ISSUE ---
+nidhi789-a11y_nightwatchman-ai:sample_bad_code.py line 27: Fix this condition that always evaluates to false. (MAJOR, BUG)
+Arre dost! Tension mat le, SonarCloud thoda strict hota hai par ye bug solve karna bohot aasaan hai. Chal,
+
+Report saved in report.md
+[2026-12-22T00:25:44] Sleeping 1800 seconds
+[2026-12-22T00:55:44] Agent finished. Total completed cycles: 13
